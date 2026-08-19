@@ -18,8 +18,29 @@ import {
 } from '@/components/ui/sheet'
 
 const mobileMenuOpen = shallowRef(false)
-const { title, documentation, telegram, twitter, github } = useAppConfig()
+const { title, description, image, documentation, telegram, twitter, github } = useAppConfig()
 const { rawStats } = useGithubStats()
+
+useHead({
+  title,
+  meta: [
+    { name: 'viewport', content: 'width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover' },
+    { name: 'theme-color', content: '#000000' },
+    { name: 'apple-mobile-web-app-capable', content: 'yes' },
+    { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+    { name: 'apple-mobile-web-app-title', content: title },
+    { name: 'format-detection', content: 'telephone=no' },
+    { property: 'og:title', content: title },
+    { property: 'og:description', content: description },
+    { property: 'og:image', content: image },
+    { property: 'og:type', content: 'website' },
+  ],
+  link: [
+    { rel: 'manifest', href: '/manifest.json' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+    { rel: 'icon', type: 'image/png', href: '/favicon.ico' },
+  ],
+})
 
 function closeMobileMenu() {
   mobileMenuOpen.value = false
