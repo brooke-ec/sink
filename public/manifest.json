@@ -2,7 +2,7 @@
   "name": "Sink",
   "short_name": "Sink",
   "description": "A Simple / Speedy / Secure Link Shortener with Analytics, 100% run on Cloudflare.",
-  "start_url": "/",
+  "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
